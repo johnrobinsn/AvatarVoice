@@ -11,17 +11,22 @@ its own environment, `tinygrad_backend/.venv`. The backend only runs when you st
 
 | Model | tinygrad port |
 |---|---|
-| Parakeet TDT 0.6B v2 (speech recognition) | parakeet-tinygrad |
-| Silero VAD v6 + Smart Turn v3.2 (turn-taking) | turn-tinygrad |
+| Parakeet TDT 0.6B v2 (speech recognition) | [parakeet-tinygrad](https://github.com/johnrobinsn/parakeet-tinygrad) |
+| Silero VAD v6 + Smart Turn v3.2 (turn-taking) | [turn-tinygrad](https://github.com/johnrobinsn/turn-tinygrad) |
 | Qwen3-4B-Instruct-2507, GGUF Q4_0 (chat) | tinygrad's built-in `tinygrad.llm` server |
-| Phonon 31M (text-to-speech) | phonon-tinygrad |
-| AvatarForcing: wav2vec2, flow transformer, 512² decoder (talking head) | avatarforcing-tinygrad |
-| S3FD (portrait crop) | s3fd-tinygrad |
+| Phonon 31M (text-to-speech) | [phonon-tinygrad](https://github.com/johnrobinsn/phonon-tinygrad) |
+| AvatarForcing: wav2vec2, flow transformer, 512² decoder (talking head) | [avatarforcing-tinygrad](https://github.com/johnrobinsn/avatarforcing-tinygrad) |
+| S3FD (portrait crop) | [s3fd-tinygrad](https://github.com/johnrobinsn/s3fd-tinygrad) |
 
 ## Setup
 
-1. A normal AvatarVoice checkout with its models (`install.sh`, or `git clone --recurse-submodules` + `uv sync` +
-   `uv run python scripts/download_models.py`).
+1. An AvatarVoice git checkout with its models (the `install.sh` install isn't tested with this backend):
+   ```bash
+   git clone --recurse-submodules https://github.com/johnrobinsn/AvatarVoice.git
+   cd AvatarVoice
+   uv sync
+   uv run python scripts/download_models.py
+   ```
 2. The model ports, checked out **next to** AvatarVoice (or set `AF_TINYGRAD_MODELS` to their parent directory):
    ```bash
    cd ..   # AvatarVoice's parent directory
@@ -29,8 +34,10 @@ its own environment, `tinygrad_backend/.venv`. The backend only runs when you st
    ```
 3. The tinygrad environment (tinygrad master, pinned):
    ```bash
+   cd AvatarVoice
    uv sync --project tinygrad_backend
    ```
+   Run everything below from the `AvatarVoice` directory.
 
 ## Run
 
